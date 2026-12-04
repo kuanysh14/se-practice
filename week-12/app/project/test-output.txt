@@ -1,0 +1,48 @@
+
+ RUN  v5.1.2 /home/claude/smart-campus-availability
+
+ ✓ src/ui/AvailabilityForm.test.tsx > AvailabilityForm > shows the result for the default request 64ms
+ ✓ src/ui/AvailabilityForm.test.tsx > AvailabilityForm > clears a stale result after an edit, then shows the new one 15ms
+ ✓ src/ui/AvailabilityForm.test.tsx > AvailabilityForm > treats an empty duration as invalid 7ms
+ ✓ src/domain/availability.test.ts > contract tests > T1: 11:30 for 60 min, blocked=false -> available 2ms
+ ✓ src/domain/availability.test.ts > contract tests > T2: 10:30 for 60 min, blocked=false -> overlap 0ms
+ ✓ src/domain/availability.test.ts > contract tests > T3: 11:30 for 60 min, blocked=true -> room_blocked 0ms
+ ✓ src/domain/availability.test.ts > contract tests > T4: 11:30 for 0 min, blocked=false -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > contract tests > T5: 11:30 for 121 min, blocked=false -> too_long 0ms
+ ✓ src/domain/availability.test.ts > contract tests > T6: 08:00 for 30 min, blocked=false -> past_time 0ms
+ ✓ src/domain/availability.test.ts > contract tests > T7: 13:00 for 60 min, blocked=false -> available 0ms
+ ✓ src/domain/availability.test.ts > contract tests > T8: bookings unchanged after T1–T7 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 09:00 for 30 min, blocked=false -> past_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 09:01 for 30 min, blocked=false -> available 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 11:00 for 120 min, blocked=false -> available 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 23:00 for 60 min, blocked=false -> available 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 23:00 for 61 min, blocked=false -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 11:30 for -5 min, blocked=false -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 11:30 for 1.5 min, blocked=false -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 11:30 for NaN min, blocked=false -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 25:00 for 30 min, blocked=false -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 9:30 for 30 min, blocked=false -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 08:00 for 0 min, blocked=true -> invalid_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 08:00 for 121 min, blocked=true -> past_time 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 11:30 for 121 min, blocked=true -> too_long 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > 10:30 for 60 min, blocked=true -> room_blocked 0ms
+ ✓ src/domain/availability.test.ts > additional boundary tests > rejects a malformed current time 0ms
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  09:01:08
+   Duration  673ms (environment 60%, tests 19%, import 17%, transform 3%, worker 1%)
+
+
+> smart-campus-availability@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.33 kB │ gzip:  0.23 kB
+dist/assets/index-DXTQ9Ecm.js  221.37 kB │ gzip: 69.43 kB
+
+✓ built in 93ms

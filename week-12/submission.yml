@@ -1,0 +1,48 @@
+schema: 1
+week: "12"
+
+student:
+  name: Olzhabay Kuanysh
+  student_id: 24B031954
+  github: kuanysh14
+
+assistant:
+  tool: Claude
+  model: Claude Sonnet 5.5
+
+project:
+  starting_point: week-11
+  baseline_commit: 7337603
+  language: ts
+  lowcode_builder: Google Sheets
+  lowcode_plan: free
+
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 4
+
+decision:
+  recommended: code-based
+
+checker:
+  pass: 18
+  fail: 0
+  error: 0
+  commit: e1b5f1a
+  known_fails: []
+
+review_findings:
+  - "T7 (SC3, available): both availability.ts and Google Sheets SUMPRODUCT((B10<H5:H6)*(B13>G5:G6)) allowed 13:00 + 60 min touching B2 at 14:00"
+  - "T8 (SC5): verified that bookings B1 (10:00-11:00) and B2 (14:00-15:00) remained unchanged after T1-T7 in both fixtures.ts and Sheets range D5:F6"
+  - "SC6 (invalid_time, availability.ts): Claude's comparison caught that Number() accepts '1e2' and ' 60 ', showing why strict regex checks matter"
+  - "Security (smart-campus-checker.xlsx): Google Sheets introduces '=' formula injection risk and opaque platform patching compared to React + npm audit"
+
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
