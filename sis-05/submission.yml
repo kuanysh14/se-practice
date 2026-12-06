@@ -1,0 +1,51 @@
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: "Olzhabay Kuanysh"
+  student_id: "24B031954"
+  group: "Monday 18:00-19:00"
+  github: "kuanysh14"
+
+assistant:
+  tool: "Claude; Gemini"
+  model: "Claude Sonnet 5.5; Gemini 4 Neon"
+
+project:
+  name: "Campus Expense Splitter"
+  language: "python"
+  origin: "own"
+  baseline_commit: "b63c687"
+
+counts:
+  findings: 8
+  risks: 6
+  risks_confirmed: 6
+  exchanges: 3
+
+decision:
+  pattern: "applied"
+  level: 0
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: "conditional"
+
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: "38d10f5"
+  known_fails: []
+
+review_findings:
+  - "R1: project/splitter.py line 10 called eval() on weights; test_R1 failed before replacing eval() with finite positive float() parsing."
+  - "R2: project/splitter.py lacked input guards; test_R2 raised ZeroDivisionError on empty participants before adding _validate_inputs()."
+  - "cli.py: Claude Finding 6 claimed __main__ guard was missing, which was unsupported because lines 34-35 already include it."
+  - "1b: project/ lacks ruff or mypy configuration, keeping agent-readiness at Level 0 despite 6/6 passing unit tests (1a)."
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
