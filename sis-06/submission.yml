@@ -1,0 +1,53 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Olzhabay Kuanysh"
+  student_id: "24B031954"
+  group: "Monday 18:00-19:00"
+  github: "kuanysh14"
+
+assistant:
+  tool: "Claude; Gemini"
+  model: "Claude Sonnet 5.5; Gemini 4 Neon"
+
+app:
+  name: "Campus Equipment Loan Checker"
+  language: "python"
+  lowcode_platform: "Google Sheets"
+  starting_version: "new"
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 8
+  findings_confirmed: 6
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: "681e15d"
+  known_fails: []
+
+review_findings:
+  - "finding 1: code/app.py render_page() rendered borrower_note and inputs without html.escape(); fixed and verified with test_finding1_render_page_escapes_xss."
+  - "finding 5: code/validate.py _parse_strict_int() accepted +1, 0_1, and non-ASCII digits and had no item_id cap; fixed with ASCII_INT_RE and verified."
+  - "finding 7: Claude claimed badge_color, HTTPServer, and the submit button were unused/missing in code/app.py; marked unsupported after inspecting the real file."
+  - "T1-T8: all 8 common test cases passed (8/8) on both code/tests/test_loan_checker.py and Google Sheets Test_Suite tab."
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
