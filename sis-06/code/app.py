@@ -1,5 +1,5 @@
-"""User-facing local web UI for Campus Equipment Loan Checker."""
 
+import html
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs
 from loan_logic import CATALOG, check_loan
@@ -21,9 +21,11 @@ def render_page(form_values=None, decision=None) -> str:
         for cid, info in CATALOG.items()
     )
     result_html = ""
+    esc = lambda v: html.escape(str(v), quote=True)
     if decision is not None:
         badge_color = "#15803d" if decision.status == "APPROVED" else "#b91c1c"
-        note_line = f"<p><strong>Note:</strong> {vals.get('borrower_note', '')}</p>" if vals.get("borrower_note") else ""
+        note_val = vals.get("borrower_note", "")
+        note_line = f"<p><strong>Note:</strong> {esc(note_val)}</p>" if note_val else ""
         extra = (
             f"<p><strong>Remaining stock:</strong> {decision.remaining_stock} | "
             f"<strong>Due in:</strong> {decision.due_in_days} day(s)</p>"
@@ -32,8 +34,8 @@ def render_page(form_values=None, decision=None) -> str:
         )
         result_html = f"""
         <div style="margin-top:18px;padding:14px;border-radius:8px;border:2px solid {badge_color};background:#f8fafc;">
-          <h2 style="margin:0 0 8px 0;color:{badge_color};">{decision.status} ({decision.reason_code})</h2>
-          <p>{decision.message}</p>
+          <h2 style="margin:0 0 8px 0;color:{badge_color};">{esc(decision.status)} ({esc(decision.reason_code)})</h2>
+          <p>{esc(decision.message)}</p>
           {extra}
           {note_line}
         </div>
@@ -62,11 +64,11 @@ def render_page(form_values=None, decision=None) -> str:
     <tbody>{catalog_rows}</tbody>
   </table>
   <form method="POST" action="/">
-    <label>Item ID <input name="item_id" value="{vals.get('item_id', '')}"></label>
-    <label>Quantity (1–5) <input name="quantity" value="{vals.get('quantity', '')}"></label>
-    <label>Loan Days (1–14) <input name="loan_days" value="{vals.get('loan_days', '')}"></label>
-    <label>Borrower Active Loans (0–3) <input name="active_loans" value="{vals.get('active_loans', '')}"></label>
-    <label>Borrower Note (optional, max 80 chars) <input name="borrower_note" value="{vals.get('borrower_note', '')}"></label>
+    <label>Item ID <input name="item_id" value="{esc(vals.get('item_id', ''))}"></label>
+    <label>Quantity (1–5) <input name="quantity" value="{esc(vals.get('quantity', ''))}"></label>
+    <label>Loan Days (1–14) <input name="loan_days" value="{esc(vals.get('loan_days', ''))}"></label>
+    <label>Borrower Active Loans (0–3) <input name="active_loans" value="{esc(vals.get('active_loans', ''))}"></label>
+    <label>Borrower Note (optional, max 80 chars) <input name="borrower_note" value="{esc(vals.get('borrower_note', ''))}"></label>
     <button type="submit">Check Loan Eligibility</button>
   </form>
   {result_html}

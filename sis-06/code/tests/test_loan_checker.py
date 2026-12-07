@@ -51,3 +51,29 @@ class TestLoanChecker(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+from app import render_page
+
+
+class TestReviewFixes(unittest.TestCase):
+    def test_finding1_render_page_escapes_xss(self):
+        payload = '"><script>alert(1)</script>'
+        decision = check_loan(payload, "1", "7", "0", payload)
+        html_out = render_page(
+            {
+                "item_id": payload,
+                "quantity": "1",
+                "loan_days": "7",
+                "active_loans": "0",
+                "borrower_note": payload,
+            },
+            decision,
+        )
+        self.assertNotIn("<script>", html_out)
+        self.assertIn("&lt;script&gt;", html_out)
+
+    def test_finding5_strict_int_and_item_id_cap(self):
+        self.assertEqual(check_loan("CAM-01", "+1", "7", "0").reason_code, "INVALID_INPUT")
+        self.assertEqual(check_loan("CAM-01", "0_1", "7", "0").reason_code, "INVALID_INPUT")
+        self.assertEqual(check_loan("CAM-01", "３", "7", "0").reason_code, "INVALID_INPUT")
+        self.assertEqual(check_loan("X" * 40, "1", "7", "0").reason_code, "INVALID_INPUT")

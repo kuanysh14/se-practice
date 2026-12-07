@@ -1,7 +1,10 @@
-"""Input validation for Campus Equipment Loan Checker."""
 
 from dataclasses import dataclass
+import re
 from typing import Optional, Tuple
+
+ASCII_INT_RE = re.compile(r"^-?[0-9]+$")
+MAX_ITEM_ID_LEN = 32
 
 
 @dataclass(frozen=True)
@@ -14,19 +17,15 @@ class LoanRequest:
 
 
 def _parse_strict_int(raw: object) -> Optional[int]:
-    """Parse an integer value without accepting floats or booleans."""
     if isinstance(raw, bool):
         return None
     if isinstance(raw, int):
         return raw
     if isinstance(raw, str):
         text = raw.strip()
-        if not text:
+        if not ASCII_INT_RE.match(text):
             return None
-        try:
-            return int(text)
-        except ValueError:
-            return None
+        return int(text)
     return None
 
 
@@ -37,9 +36,8 @@ def validate_request(
     active_loans: object,
     borrower_note: object = "",
 ) -> Tuple[Optional[LoanRequest], Optional[str]]:
-    """Validate raw request fields and return (LoanRequest, None) or (None, error_message)."""
-    if not isinstance(item_id, str) or not item_id.strip():
-        return None, "item_id is required"
+    if not isinstance(item_id, str) or not item_id.strip() or len(item_id.strip()) > MAX_ITEM_ID_LEN:
+        return None, "item_id is required (max 32 characters)"
 
     qty = _parse_strict_int(quantity)
     if qty is None or not (1 <= qty <= 5):
