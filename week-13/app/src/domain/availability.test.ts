@@ -57,4 +57,13 @@ describe('additional boundary tests', () => {
     const r = checkAvailability({ start: '11:30', durationMinutes: 60, now: '', bookings });
     expect(r.reasonCode).toBe('invalid_time');
   });
+
+  it('C3: 121 minutes returns too_long with limit (120), entered value (121), and guidance', () => {
+    const r = check('11:30', 121, false);
+    expect(r.isAvailable).toBe(false);
+    expect(r.reasonCode).toBe('too_long');
+    expect(r.message).toContain('120');
+    expect(r.message).toContain('121');
+  });
+
 });
