@@ -85,7 +85,13 @@ export function checkAvailability({
   if (startMin <= nowMin) return result('past_time');
 
   // 3. too_long
-  if (durationMinutes > MAX_DURATION_MINUTES) return result('too_long');
+  if (durationMinutes > MAX_DURATION_MINUTES) {
+  return {
+    isAvailable: false,
+    reasonCode: 'too_long',
+    message: `Bookings are limited to ${MAX_DURATION_MINUTES} minutes (you entered ${durationMinutes} minutes). Please choose a duration of ${MAX_DURATION_MINUTES} minutes or less.`,
+  };
+}
 
   // 4. room_blocked
   if (roomBlocked) return result('room_blocked');
