@@ -1,0 +1,48 @@
+schema: 1
+week: "13"
+
+student:
+  name: "Olzhabay Kuanysh"
+  student_id: "24B031954"
+  github: "kuanysh14"
+
+assistant:
+  tool: "Claude"
+  model: "Claude Sonnet 5.5"
+
+project:
+  starting_point: "week-12"
+  baseline_commit: "1aa80d0"
+  language: "ts"
+
+workflow:
+  issues: [18, 19]
+  pull_request: 20
+  reviewer: "KabylDaryn"
+  reviewed_pr: "pending"
+  decision: "no-merge"
+
+counts:
+  cases_pass: 7
+  findings: 4
+  findings_confirmed: 2
+
+checker:
+  pass: 19
+  fail: 2
+  error: 0
+  commit: "0c31a1a"
+  known_fails: [A1, L8]
+
+review_findings:
+  - "C3: updated only the too_long message in availability.ts (commit 237e16f) and pinned 120/121 in availability.test.ts (commit c889d8f) without changing any reason codes."
+  - "Gate 5: reviewer KabylDaryn was unavailable before the deadline, so PR #20 was held as NO MERGE rather than self-approved."
+  - "availability.test.ts: Claude claimed the 120-minute boundary (C2) was untested; checking line 40 showed it was already tested, so the finding was marked unsupported."
+
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,37 @@
+diff --git a/week-13/app/src/domain/availability.test.ts b/week-13/app/src/domain/availability.test.ts
+index 298402c..a5441f9 100644
+--- a/week-13/app/src/domain/availability.test.ts
++++ b/week-13/app/src/domain/availability.test.ts
+@@ -57,4 +57,13 @@ describe('additional boundary tests', () => {
+     const r = checkAvailability({ start: '11:30', durationMinutes: 60, now: '', bookings });
+     expect(r.reasonCode).toBe('invalid_time');
+   });
++
++  it('C3: 121 minutes returns too_long with limit (120), entered value (121), and guidance', () => {
++    const r = check('11:30', 121, false);
++    expect(r.isAvailable).toBe(false);
++    expect(r.reasonCode).toBe('too_long');
++    expect(r.message).toContain('120');
++    expect(r.message).toContain('121');
++  });
++
+ });
+diff --git a/week-13/app/src/domain/availability.ts b/week-13/app/src/domain/availability.ts
+index f2dce1c..70fffb8 100644
+--- a/week-13/app/src/domain/availability.ts
++++ b/week-13/app/src/domain/availability.ts
+@@ -85,7 +85,13 @@ export function checkAvailability({
+   if (startMin <= nowMin) return result('past_time');
+ 
+   // 3. too_long
+-  if (durationMinutes > MAX_DURATION_MINUTES) return result('too_long');
++  if (durationMinutes > MAX_DURATION_MINUTES) {
++  return {
++    isAvailable: false,
++    reasonCode: 'too_long',
++    message: `Bookings are limited to ${MAX_DURATION_MINUTES} minutes (you entered ${durationMinutes} minutes). Please choose a duration of ${MAX_DURATION_MINUTES} minutes or less.`,
++  };
++}
+ 
+   // 4. room_blocked
+   if (roomBlocked) return result('room_blocked');
